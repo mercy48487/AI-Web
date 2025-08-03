@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <!-- Favicon: Using an emoji for simplicity -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-900 min-h-screen flex items-center justify-center p-4">
+    <!-- Main container for the converter -->
+    <div class="bg-gray-100 p-8 rounded-2xl border-2 border-gray-800 darker-shadow hover:shadow-darker hover:-translate-y-1 transform transition-all duration-300 w-full max-w-lg space-y-6">
+
+        <!-- Header -->
+        <header class="text-center space-y-2">
+            <h1 class="text-4xl font-bold text-purple-600">Currency Converter</h1>
+            <p class="text-gray-600">Convert Indian Rupees to US Dollars and vice versa instantly.</p>
+        </header>
+
+        <!-- Main conversion section -->
+        <main class="space-y-6">
+            <!-- Amount input field -->
+            <div>
+                <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                <input type="number" id="amount" value="100" min="0" class="w-full bg-blue-100 text-gray-900 border border-amber-800 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors duration-200 appearance-none">
+            </div>
+
+            <!-- Currency selection and swap button -->
+            <div class="flex items-center space-x-4">
+                <!-- From currency -->
+                <div class="flex-1">
+                    <label for="from-currency" class="block text-sm font-medium text-gray-700 mb-1">From</label>
+                    <select id="from-currency" class="w-full bg-blue-100 text-gray-900 border border-amber-800 rounded-lg p-3 pr-8 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors duration-200">
+                        <option value="INR">Indian Rupee (₹)</option>
+                        <option value="USD">US Dollar ($)</option>
+                    </select>
+                </div>
+
+                <!-- Swap button -->
+                <button id="swap-btn" class="p-3 bg-purple-600 text-white rounded-full shadow-lg hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-colors duration-200 transform hover:scale-110 active:scale-95">
+                    <!-- SVG icon for the swap button -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                </button>
+
+                <!-- To currency -->
+                <div class="flex-1">
+                    <label for="to-currency" class="block text-sm font-medium text-gray-700 mb-1">To</label>
+                    <select id="to-currency" class="w-full bg-blue-100 text-gray-900 border border-amber-800 rounded-lg p-3 pr-8 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors duration-200">
+                        <option value="USD">US Dollar ($)</option>
+                        <option value="INR">Indian Rupee (₹)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Result display -->
+            <div id="result" class="text-center text-2xl font-semibold p-4 rounded-lg bg-purple-100 border border-purple-400 text-gray-900 shadow-xl">
+                <span id="result-text">100 INR = 1.10 USD</span>
+            </div>
+
+            <!-- Last updated info or API source -->
+            <div class="text-center text-sm text-gray-500">
+                <p>Exchange rate is for demonstration purposes. It's not a live rate.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
